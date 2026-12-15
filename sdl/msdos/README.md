@@ -63,7 +63,7 @@ it. Click the face to start again.
 Building
 --------
 
-Like WarpNES, this builds in Docker: with Docker installed (and no DJGPP
+This builds in Docker: with Docker installed (and no DJGPP
 on the PATH) `make` pulls the djfdyuruiry/djgpp image and compiles
 everything in one container.
 
@@ -77,14 +77,14 @@ everything in one container.
 `make DOCKER=0` uses a local DJGPP cross compiler (i586-pc-msdosdjgpp-g++;
 prebuilt ones: https://github.com/andrewwutw/build-djgpp/releases).
 
-SDL3 (with its DOS port and WarpNES's fixes to it for vmdos and real
-hardware), its generated config headers and CWSDPMI aren't copied here:
-they're used from WarpNES's msdos folder
-(https://github.com/jasonbrianhall/warpnes). A warpnes checkout next to this
-repository (../../../warpnes/msdos from here) is found by itself; otherwise
-`make fetch` clones a shallow copy into sdl/msdos/warpnes, or:
+Everything the build needs besides the compiler is in this folder:
 
-    make WARPNES_MSDOS=/path/to/warpnes/msdos
+  * SDL3/ -- the part of SDL3 (https://libsdl.org, zlib license, see
+    SDL3/LICENSE.txt) that the DOS build compiles: its DOS port, with the
+    SDLPoP-DOS changes to its keyboard and mouse handling
+  * sdl3-config/ -- SDL's generated config headers for DJGPP
+  * cwsdpmi/ -- CWSDPMI r7 by Charles W. Sandmann (see cwsdpmi/src/COPYING.CWS
+    and cwsdpmi/bin/cwsdpmi.doc), whose stub goes in front of the EXE
 
 The SDL front end in ../ (appbase, gfx, ui, video, font_data) is the same in
 the Minesweeper and Sudoku repositories and comes from the Solitaire

@@ -111,13 +111,6 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    # SDL3 with its DOS port, its config headers and CWSDPMI come from WarpNES
-    - name: Check out WarpNES (SDL3 for DOS)
-      uses: actions/checkout@v4
-      with:
-        repository: jasonbrianhall/warpnes
-        path: warpnes
-
     - name: Install DJGPP cross compiler
       run: |
         sudo apt-get update
@@ -129,7 +122,7 @@ jobs:
     - name: Build MS-DOS SDL version
       working-directory: sdl/msdos
       run: |
-        make -j"$(nproc)" DOCKER=0 WARPNES_MSDOS="$GITHUB_WORKSPACE/warpnes/msdos" dist
+        make -j"$(nproc)" DOCKER=0 dist
         ls -la build/dist/MINES
 
     - name: Package

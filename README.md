@@ -163,7 +163,7 @@ On windows run minesweeper_gtk.exe
 ```
 
 ### SDL Version (MS-DOS, FreeDOS, vmdos)
-Built with DJGPP and SDL3's DOS port from [WarpNES](https://github.com/jasonbrianhall/warpnes) (in Docker, or with a local DJGPP):
+Built with DJGPP (in Docker, or with a local DJGPP) and SDL3's DOS port, which is in `sdl/msdos/` with everything else it needs:
 ```bash
 cd sdl/msdos
 make dist          # build/dist/MINES/MINES.EXE
