@@ -10,6 +10,9 @@ A polished, graphical implementation built with Windows Forms and C++, featuring
 ### Linux GTK Version
 A polished, graphical implementation built with GTK and C++, featuring a modern user interface.
 
+### SDL Version (MS-DOS, FreeDOS, vmdos and Linux)
+The GTK game in SDL3 (`sdl/`): mouse, VESA graphics and the same boards, game numbers and high scores. It runs on MS-DOS and FreeDOS (including [vmdos](https://github.com/jasonbrianhall/vmdos)) as MINES.EXE, and on Linux. See [sdl/msdos/README.md](sdl/msdos/README.md).
+
 ### Terminal Version
 A classic, ncurses-based implementation perfect for terminal environments and systems without graphical interfaces.
 
@@ -158,6 +161,14 @@ zip minesweeper_gtk.zip minesweeper_gtk -r
 # Copy ZIP file to windows and decompress
 On windows run minesweeper_gtk.exe
 ```
+
+### SDL Version (MS-DOS, FreeDOS, vmdos)
+Built with DJGPP and SDL3's DOS port from [WarpNES](https://github.com/jasonbrianhall/warpnes) (in Docker, or with a local DJGPP):
+```bash
+cd sdl/msdos
+make dist          # build/dist/MINES/MINES.EXE
+```
+For Linux (needs SDL3): `cd sdl && make`. See [sdl/msdos/README.md](sdl/msdos/README.md).
 
 ### Terminal Version
 Requirements:

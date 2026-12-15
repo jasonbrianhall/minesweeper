@@ -7,6 +7,7 @@ on:
       - '**.cpp'
       - '**.h'
       - 'Makefile*'
+      - '**.mk'
       - '.github/workflows/build.yml'
 
   pull_request:
@@ -15,6 +16,7 @@ on:
       - '**.cpp'
       - '**.h'
       - 'Makefile*'
+      - '**.mk'
       - '.github/workflows/build.yml'
 
 
@@ -102,6 +104,44 @@ jobs:
         path: |
           Minesweeper-MSDOS.zip
           msdos/mnsweep.exe
+
+  build-msdos-sdl:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    # SDL3 with its DOS port, its config headers and CWSDPMI come from WarpNES
+    - name: Check out WarpNES (SDL3 for DOS)
+      uses: actions/checkout@v4
+      with:
+        repository: jasonbrianhall/warpnes
+        path: warpnes
+
+    - name: Install DJGPP cross compiler
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libfl2 zip
+        curl -sSL -o djgpp.tar.bz2 https://github.com/andrewwutw/build-djgpp/releases/download/v3.4/djgpp-linux64-gcc1220.tar.bz2
+        sudo tar xjf djgpp.tar.bz2 -C /opt
+        echo "/opt/djgpp/bin" >> "$GITHUB_PATH"
+
+    - name: Build MS-DOS SDL version
+      working-directory: sdl/msdos
+      run: |
+        make -j"$(nproc)" DOCKER=0 WARPNES_MSDOS="$GITHUB_WORKSPACE/warpnes/msdos" dist
+        ls -la build/dist/MINES
+
+    - name: Package
+      working-directory: sdl/msdos/build/dist
+      run: zip -r "$GITHUB_WORKSPACE/Minesweeper-MSDOS-SDL.zip" MINES
+
+    - name: Upload MS-DOS SDL Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: msdos-sdl-artifacts
+        path: Minesweeper-MSDOS-SDL.zip
+        retention-days: 7
 
   build-windows:
     runs-on: windows-latest
@@ -285,7 +325,7 @@ jobs:
           Minesweeper-GTK.zip
 
   create-release:
-    needs: [build-msdos, build-windows, build-gtk]
+    needs: [build-msdos, build-msdos-sdl, build-windows, build-gtk]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -297,6 +337,12 @@ jobs:
       with:
         name: msdos-artifacts
         path: msdos-artifacts
+
+    - name: Download MS-DOS SDL Artifacts
+      uses: actions/download-artifact@v4
+      with:
+        name: msdos-sdl-artifacts
+        path: msdos-sdl-artifacts
 
     - name: Download Windows Artifacts
       uses: actions/download-artifact@v4
@@ -316,6 +362,7 @@ jobs:
         files: |
           msdos-artifacts/Minesweeper-MSDOS.zip
           msdos-artifacts/mnsweep.exe
+          msdos-sdl-artifacts/Minesweeper-MSDOS-SDL.zip
           windows-artifacts/Minesweeper.msi
           windows-artifacts/x64/Release/minesweeper.exe
           gtk-artifacts/Minesweeper-GTK.msi
@@ -332,6 +379,7 @@ jobs:
           
           This release includes:
           - MS-DOS version (mnsweep.exe)
+          - MS-DOS SDL version (Minesweeper-MSDOS-SDL.zip: MINES.EXE, mouse and VESA graphics; runs on FreeDOS and vmdos)
           - Windows version (Minesweeper.msi)
           - GTK version (Minesweeper-GTK.msi)
           - GTK portable version (Minesweeper-GTK.zip)
