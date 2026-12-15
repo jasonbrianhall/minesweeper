@@ -34,3 +34,7 @@ build/
 # Misc
 *.log
 .DS_Store
+
+# The SDL version's Makefiles (the rule above would hide them)
+!sdl/Makefile
+!sdl/msdos/Makefile
